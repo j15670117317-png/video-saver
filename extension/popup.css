@@ -1,0 +1,41 @@
+* { box-sizing: border-box }
+body { width: 380px; margin: 0; font: 13px/1.55 system-ui, sans-serif; background: #fafbf7; color: #173a32 }
+header, li { display: grid; align-items: center; gap: 10px }
+header { grid-template-columns: auto minmax(0,1fr) auto; padding: 17px 18px; background: white; border-bottom: 1px solid #e2e9e3 }
+h1, p, ul { margin: 0 }
+h1 { font-size: 17px; letter-spacing: .06em; line-height: 1.35 }
+#site, .detail, strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#site, .detail, footer { color: #577169; font-size: 12px }
+button { background: white; border: 1px solid #cbd9d0; border-radius: 9px; cursor: pointer; font: inherit; font-weight: 550; color: #124b3f; padding: 6px 10px; display: flex; gap: 6px; align-items: center }
+button:hover { background: #edf6ec }
+button:focus-visible { outline: 3px solid #6ba894; outline-offset: 2px }
+button:disabled { opacity: .6; cursor: wait }
+main { padding: 14px 18px 0 }
+#status { font-weight: 600 }
+ul { list-style: none; padding: 0; max-height: 340px; overflow-y: auto }
+li { grid-template-columns: minmax(0,1fr) auto; padding: 13px 0; border-bottom: 1px solid #dce7dd }
+li:last-child { border: none }
+strong { font-size: 14px; margin-bottom: 3px }
+.save { background: #124b3f; color: white; border: 0; padding: 7px 14px }
+.save:hover { background: #216554 }
+small { grid-column: 1 / -1; font-size: 12px }
+small:empty { display: none }
+.error { color: #a13318 }
+#hint { background: #f1f3e6; color: #505f36; padding: 10px 12px; border-radius: 9px; margin: 8px 0; white-space: pre-line; font-size: 12px }
+footer { padding: 12px 18px 16px; font-size: 11px }
+[hidden] { display:none!important }
+body { width:414px }
+nav, .buttons, footer { display:flex; align-items:center; gap:5px }
+nav { border-bottom:1px solid #dce7dd; padding:7px 15px; justify-content:space-between }
+nav button, .preview, #revoke { font-size:12px; background:transparent; border:0 }
+nav button:before { content:""; width:6px; height:6px; background:#81ae92; border-radius:50% }
+nav #record:before { background:#cd684a }
+nav #history:before { background:#94a19d }
+footer { justify-content:space-between }
+#revoke { padding:0; text-decoration:underline }
+ul {max-height:280px}
+.preview { padding:6px }
+.save { font-size:12px; padding:8px 12px }
+
+nav button {padding:6px}
+nav #local:before {background:#4a908b}

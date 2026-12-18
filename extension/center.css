@@ -1,0 +1,40 @@
+:root {font:15px/1.55 system-ui,sans-serif;color:#163e35;background:#f4f6f1}
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+body {margin:0;height:100dvh;display:grid;grid-template-rows:72px minmax(0,1fr)}
+header {display:flex;align-items:center;padding:0 28px;gap:12px;background:white;border-bottom:1px solid #dce4de}
+header b {font-size:21px}
+header span {border-left:1px solid #cedad5;padding-left:14px;color:#60766e}
+button {cursor:pointer;border:0;background:none;padding:9px 14px;font:inherit;color:inherit;border-radius:10px}
+button:hover {background:#eef5ec}
+button:focus-visible{outline:2px solid #367b63}
+#history {margin-left:auto;font-size:14px;border:1px solid #dce4de}
+.layout {display:grid;grid-template-columns:clamp(240px,24vw,320px) 1fr;min-height:0}
+aside {background:white;overflow:auto;padding:23px 16px;border-right:1px solid #dce4de}
+.summary {padding:0 10px 18px;font-weight:600}
+#count {font-size:13px;color:#557568;margin-left:5px}
+.entry {position:relative;margin-bottom:8px}
+.select {width:100%;display:grid;text-align:left;padding:13px 33px 13px 12px;gap:5px;border:1px solid #e8ece8}
+.select[aria-pressed=true],#history[aria-pressed=true] {background:#e8f3e6;border-color:#98be9b}
+.select strong,.select small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.select small {font-size:12px;color:#587468}
+.select progress {accent-color:#196451;width:100%;height:7px}
+.close {position:absolute;top:7px;right:5px;font-size:19px;color:#647a70;padding:0 6px}
+.close:hover {background:#f8e0d7;color:#9b3d21}
+#local,#watchLocal {width:100%;border:1px dashed #b7ccbd;font-weight:550;font-size:14px;padding:12px;margin-top:5px}
+#panes {min-width:0;min-height:0}
+iframe {display:block;width:100%;height:100%;border:0}
+#empty {text-align:center;padding:15vh 30px 30px}
+h1 {font-size:24px}
+p {color:#60766e}
+@media(max-width:760px){
+  body {grid-template-rows:60px minmax(0,1fr)}
+  header {padding:0 14px}
+  .layout {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  aside,#tasks {display:flex;gap:8px}
+  aside {padding:10px;align-items:center;overflow-x:auto;border-bottom:1px solid #dce4de}
+  .summary{display:none}
+  .entry {width:185px;margin:0}
+  .select {padding:7px 29px 7px 10px}
+  #local,#watchLocal {white-space:nowrap;width:auto;margin:0}
+}

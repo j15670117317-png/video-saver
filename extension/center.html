@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾片 · 任务中心</title>
+<link rel="stylesheet" href="center.css">
+<script type="module" src="center.js"></script>
+<header>
+  <img src="mark.svg" alt="" width="36" height="36">
+  <b>拾片</b><span>任务中心</span>
+  <button id="history">下载记录</button>
+</header>
+<div class="layout">
+  <aside>
+    <div class="summary">当前任务 <span id="count">0</span></div>
+    <div id="tasks"></div>
+    <button id="watchLocal">播放本地视频或切片</button>
+    <button id="local">＋ 本地视频增强</button>
+  </aside>
+  <div id="panes">
+    <div id="empty"><h1>还没有任务</h1><p>在网页打开拾片，选择要下载的视频，或在这里添加本地视频。</p></div>
+  </div>
+</div>
+<template id="entry">
+  <div class="entry">
+    <button class="select">
+      <strong dir="auto"></strong><small></small>
+      <progress hidden max="1"></progress>
+    </button>
+    <button class="close" title="移除任务">×</button>
+  </div>
+</template>
+</html>

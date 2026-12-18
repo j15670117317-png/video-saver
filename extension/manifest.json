@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "拾片 · 网页视频保存",
+  "version": "2.5.0",
+  "minimum_chrome_version": "120",
+  "description": "查找网页视频、音频与字幕，选择清晰度，下载未加密 HLS 和静态 DASH，支持边下边播、本地播放、画质增强、120 fps 补帧与 MP4 导出。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "alarms",
+    "storage",
+    "webRequest"
+  ],
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "action": {
+    "default_title": "拾片 · 查找网页视频",
+    "default_popup": "popup.html"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  }
+}

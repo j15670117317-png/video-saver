@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾片 · 下载任务</title>
+<link rel="stylesheet" href="task.css">
+<script type="module" src="task.js"></script>
+<header><div><img src="mark.svg" alt="" width="36" height="36"><b>拾片</b><span>本地媒体工具</span>
+<button id="history" class="ghost">下载记录 ↗</button></div></header>
+<main>
+  <div class="heading"><span id="tag">MEDIA</span><span id="host"></span></div>
+  <h1 id="title">下载任务</h1>
+  <section>
+    <label id="fileRow" hidden>选择本地视频<input type="file" id="file" accept="video/*,.mkv,.mov,.m4v"></label>
+    <label id="watchRow" hidden>选择视频或同一组切片
+      <input type="file" id="watchFile" multiple accept="video/*,.ts,.m4s,.cmfv,.mkv,.mov,.m4v,.mp4">
+    </label>
+    <video controls playsinline hidden id="player"></video>
+    <div id="buffer" hidden></div>
+    <div id="recent" hidden></div>
+    <fieldset disabled id="settings" hidden>
+      <label class="wide">文件名<input id="name" maxlength="116" value="拾片"></label>
+      <label id="qualityRow">视频画质<select id="quality"></select></label>
+      <label id="audioRow">音轨<select id="audio"></select></label>
+      <label id="formatRow">导出格式<select id="format"><option value="mp4">MP4 · 视频与声音</option><option value="m4a">M4A · 仅音频</option></select></label>
+      <label class="wide" id="effectRow" hidden>画质增强
+        <select id="effect">
+          <option value="">关闭 · 保留原尺寸</option>
+          <option value="clean">原尺寸 · 轻度降噪与锐化</option>
+          <option value="upscale">放大增强 · 降噪、锐化并最多放大 2 倍</option>
+        </select>
+      </label>
+      <label class="wide" id="fpsRow" hidden>帧率增强
+        <select id="fps">
+          <option value="">保留原帧率</option>
+          <option value="120">120 fps · 运动补帧（30 或 60 fps 片源）</option>
+        </select>
+        <span id="estimate"></span>
+      </label>
+      <label class="wide check" id="diskRow"><input type="checkbox" id="disk">大文件模式 · 先选保存位置，合并时直接写入磁盘</label>
+    </fieldset>
+    <div id="details" hidden></div>
+    <div id="state" role="status">正在读取媒体信息…</div>
+    <div id="network" hidden>
+      <span id="countdown"></span>
+      <button id="now" type="button">立即重试</button>
+      <button id="allow" hidden type="button">授权并重试</button>
+    </div>
+    <progress hidden max="1"></progress>
+    <div class="controls">
+      <button hidden id="start" class="primary">开始下载</button>
+      <button hidden id="grant" class="primary">授权并重试</button>
+      <button hidden id="pause">暂停</button>
+      <button hidden id="finish" class="primary">结束并合并</button>
+      <button hidden id="cancel">取消</button>
+      <button hidden id="save" class="primary">保存到本地</button>
+      <button hidden id="as">指定文件名另存</button>
+      <button hidden id="show">打开所在文件夹</button>
+    </div>
+  </section>
+  <p id="note">任务在本机处理。请保持此页打开，直至保存完成。</p>
+</main>
+</html>
